@@ -1,0 +1,8 @@
+{
+    "terminal.integrated.env.linux": {
+        "GSETTINGS_SCHEMA_DIR": "/usr/share/glib-2.0/schemas"
+    },
+    "cmake.sourceDirectory": "/home/orangepi/project/slam/tool",
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:conda"
+}

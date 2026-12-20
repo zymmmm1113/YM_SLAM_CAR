@@ -1,0 +1,125 @@
+%YAML:1.0
+---
+camera1_id: 0
+camera2_id: 2
+width: 1280
+height: 720
+#畸变系数相机1 左相机
+D1: !!opencv-matrix
+    rows: 5
+    cols: 1
+    dt: d
+    data: [ -0.0256794726051851, -0.00173768607765312, 0, 0, 0 ]
+#畸变系数相机2 右相机
+D2: !!opencv-matrix
+    rows: 5
+    cols: 1
+    dt: d
+    data: [ -0.0225904392031956, -0.00438685789076081, 0, 0, 0 ]
+K1: !!opencv-matrix
+    rows: 3
+    cols: 3
+    dt: d
+    data: [ 663.648810699812, 0, 559.893389073629, 
+            0, 661.418689354701, 414.360160306281, 
+            0, 0, 1 ]
+K2: !!opencv-matrix
+    rows: 3
+    cols: 3
+    dt: d
+    data: [ 662.868600439731, 0, 665.992964642565, 
+            0, 660.479693952938, 355.983729998787, 
+            0, 0, 1 ]
+#旋转矩阵
+R: !!opencv-matrix
+    rows: 3
+    cols: 3
+    dt: d
+    data: [ 0.999737890344390, -0.00257537846186164, -0.0227490227378217,
+            0.00275735957730977, 0.999964423281759, 0.00797177138037263,
+            0.0227276830739336, -0.00803240913784209, 0.999709424195618 ]
+#平移向量以相机2uv为基准
+T: !!opencv-matrix
+    rows: 3
+    cols: 1
+    dt: d
+    data: [ -71.2672121262157, -0.0934872877447516, -3.24720191251741 ]
+
+#LK
+Window: 21
+max_Interations: 8
+ex_threshold: 1e-3
+# 图像已归一化到 [0,1]，梯度量级比 0~255 小很多，1e-6 会把纹理稍弱的点全部判死
+MinEig: 1e-8
+
+#SAD
+kernel_SAD: 21
+
+# 前端参数
+# 特征点总数上限（首帧提满，之后每帧只补 max_cnt/life 个）
+max_cnt: 150
+# 特征点最小间距(px)
+min_dist: 20.0
+# 特征点寿命(帧)，到期退休
+life: 25
+# 超过该深度(m)的点不建地图点
+max_depth: 5.0
+# 重投影误差阈值(px)
+max_error: 4.0
+
+# 优化迭代次数
+Jacobi_iter: 20
+
+percent_kf: 0.75
+kf_min_t: 0.1
+kf_min_r: 0.1
+kf_max: 8
+max_iter: 8
+
+#导航目标点，世界系，x向右，z向前
+target_pw: !!opencv-matrix
+    rows: 3
+    cols: 1
+    dt: d
+    data: [-0.1,0,0.3]
+
+serial:
+    port: /dev/ttyS4
+    #baud_rate: 115200
+
+
+search_range: 160
+
+#避障相关
+#加权平均窗口边长
+win: 9
+#lameda1限制
+lamuda1: 760
+#lamuda1/lamuda2
+lamuda_ratio: 4.0
+#主梯度方向和x轴方向最大的夹角
+angle_max_deg_: 10.0
+#连通域最小高度
+min_height: 20
+#每帧最多处理几条边缘
+max_edges: 40
+#边缘最小面积
+min_area: 10
+#车身宽度，m
+car_width: 0.15
+#转弯安全余量
+car_safe: 0.10
+#左相机喜爱嗯对于车体的横向偏移
+cam_x: 0.04
+#障碍定义上限，超过暂时不算做障碍
+z_max: 1.2
+
+#避让角速度
+w_avoid: 0.2
+#避让前进速度上限
+v_avoid: 0.15
+#差速避障上限，低于该值只做平移
+z_stop: 0.25
+#连续多久没有避让才停止避让
+clear_time: 0.3
+

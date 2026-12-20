@@ -1,0 +1,34 @@
+# ================= Keil MDK / ARMCC 编译产物 =================
+# 链接与编译输出目录（axf / hex / o / crf / d / lst / map / dep / sct / lnp 等）
+MDK-ARM/TEST/
+*.o
+*.d
+*.crf
+*.axf
+*.lst
+*.map
+*.htm
+*.lnp
+*.dep
+*.iex
+*._ia
+*.__i
+*.build_log.htm
+*.bak
+*~
+
+# Keil 个人界面配置（每台电脑不同，不入库）
+*.uvguix
+*.uvguix.*
+
+# ================= 上位机 (CMake) 编译产物 =================
+# 构建目录、可执行文件、静态库及运行日志 build/log/*.txt
+上位机/slam/build/
+上位机/slam/tool/build/
+上位机/slam/tool/bin/
+cmake-build-*/
+CMakeLists.txt.user
+
+# ================= 系统 / 编辑器杂项 =================
+.DS_Store
+Thumbs.db
